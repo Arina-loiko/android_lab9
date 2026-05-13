@@ -21,6 +21,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -98,7 +102,8 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen() {
-    val movie = movies[0]
+    var currentIndex by remember { mutableStateOf(0) }
+    val movie = movies[currentIndex]
 
     Column(
         modifier = Modifier
@@ -125,12 +130,15 @@ fun MainScreen() {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        NavigationButtons(onPrev = {}, onNext = {})
+        NavigationButtons(
+            onPrev = { currentIndex = (currentIndex - 1 + movies.size) % movies.size },
+            onNext = { currentIndex = (currentIndex + 1) % movies.size }
+        )
 
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "1 / ${movies.size}",
+            text = "${currentIndex + 1} / ${movies.size}",
             fontSize = 14.sp,
             color = Color.Gray
         )
